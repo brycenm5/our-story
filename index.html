@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush: #f9ece8;
+      --rose: #e8b4b0;
+      --deep-rose: #c07a76;
+      --cream: #fdf8f5;
+      --warm-gray: #9a8f8c;
+      --text: #3d2e2c;
+      --light-text: #7a6663;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(160deg, #fdf3ef 0%, #fdf8f5 50%, #f6edf0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f9ddd8 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f0e4f4 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--deep-rose);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--light-text);
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-divider {
+      width: 60px; height: 1px;
+      background: var(--rose);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .scroll-hint {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--deep-rose); }
+
+    /* PHOTO GALLERY */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 1rem;
+    }
+
+    @media (max-width: 700px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 420px) { .gallery-grid { columns: 1; } }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-item img {
+      width: 100%;
+      display: block;
+      border-radius: 4px;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-item:hover img { transform: scale(1.03); }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(61,46,44,0.7));
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      padding: 1.5rem 1rem 0.75rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-item:hover .photo-caption { opacity: 1; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 1.5px dashed var(--rose);
+      border-radius: 8px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      background: transparent;
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+
+    .upload-zone:hover { background: var(--blush); border-color: var(--deep-rose); }
+
+    .upload-zone .upload-icon {
+      font-size: 2rem;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-zone p {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.05em;
+    }
+
+    .upload-zone strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--deep-rose);
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+
+    #photo-input { display: none; }
+
+    /* LOVE NOTES */
+    .notes-section { background: #fdf3ef; margin: 0; max-width: 100%; padding: 6rem 2rem; }
+    .notes-inner { max-width: 1100px; margin: 0 auto; }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .note-card {
+      background: white;
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 2px 20px rgba(192,122,118,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(192,122,118,0.15);
+    }
+
+    .note-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--blush);
+      position: absolute;
+      top: -0.5rem; left: 1rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .note-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    .note-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .note-delete {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: none;
+      border: none;
+      color: var(--rose);
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .note-card:hover .note-delete { opacity: 1; }
+
+    /* Add note form */
+    .add-note-form {
+      background: white;
+      border-radius: 4px;
+      padding: 2rem;
+      box-shadow: 0 2px 20px rgba(192,122,118,0.08);
+    }
+
+    .add-note-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .add-note-form textarea {
+      width: 100%;
+      border: 1px solid #f0dcd9;
+      border-radius: 4px;
+      padding: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+      background: var(--cream);
+      resize: vertical;
+      min-height: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-note-form textarea:focus { border-color: var(--rose); }
+    .add-note-form textarea::placeholder { color: var(--warm-gray); }
+
+    .form-row {
+      display: flex; gap: 1rem; margin-top: 0.75rem;
+    }
+
+    .add-note-form input[type="text"] {
+      flex: 1;
+      border: 1px solid #f0dcd9;
+      border-radius: 4px;
+      padding: 0.6rem 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+    }
+
+    .add-note-form input[type="text"]:focus { border-color: var(--rose); }
+
+    .btn-add {
+      background: var(--deep-rose);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 0.6rem 1.75rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-add:hover { background: #a8615d; }
+    .btn-add:active { transform: scale(0.97); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--rose);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.375rem; top: 6px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--deep-rose);
+      border: 2px solid var(--cream);
+    }
+
+    .timeline-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--deep-rose);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 300;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      line-height: 1.6;
+    }
+
+    /* Add timeline form */
+    .add-timeline-form {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .add-timeline-form input {
+      border: 1px solid #f0dcd9;
+      border-radius: 4px;
+      padding: 0.55rem 0.9rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+    }
+
+    .add-timeline-form input:focus { border-color: var(--rose); }
+    .add-timeline-form input[placeholder="Date"] { width: 120px; }
+    .add-timeline-form input[placeholder="Moment title"] { flex: 1; min-width: 140px; }
+    .add-timeline-form input[placeholder="A short description"] { flex: 2; min-width: 200px; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30,18,17,0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem; right: 1.5rem;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--warm-gray);
+      border-top: 1px solid #f0dcd9;
+    }
+
+    footer span { color: var(--deep-rose); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">a love story</p>
+  <h1>Our <em>Story</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Every photo, every note, every moment — kept here, always.</p>
+  <p class="scroll-hint" style="margin-top: 3rem;">↓ &nbsp; scroll</p>
+</div>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <p class="section-label fade-in">our photos</p>
+  <h2 class="section-title fade-in">Moments <em>captured</em></h2>
+
+  <div class="gallery-grid" id="gallery">
+    <!-- Upload zone -->
+    <div class="upload-zone" id="upload-zone" onclick="document.getElementById('photo-input').click()">
+      <div class="upload-icon">♡</div>
+      <strong>Add a photo</strong>
+      <p>Click to upload</p>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" multiple />
+  </div>
+</section>
+
+<!-- LOVE NOTES -->
+<div class="notes-section">
+  <div class="notes-inner">
+    <p class="section-label fade-in">love notes</p>
+    <h2 class="section-title fade-in">Words from <em>the heart</em></h2>
+
+    <div class="notes-grid" id="notes-grid"></div>
+
+    <div class="add-note-form fade-in">
+      <h3>Add a love note</h3>
+      <textarea id="note-text" placeholder="Write something from the heart…"></textarea>
+      <div class="form-row">
+        <input type="text" id="note-from" placeholder="From (e.g. your name)" />
+        <input type="text" id="note-date" placeholder="Date" />
+        <button class="btn-add" onclick="addNote()">Add note</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <p class="section-label fade-in">our journey</p>
+  <h2 class="section-title fade-in">Moments <em>in time</em></h2>
+
+  <div class="timeline" id="timeline-list"></div>
+
+  <div class="add-timeline-form fade-in">
+    <input type="text" id="tl-date" placeholder="Date" />
+    <input type="text" id="tl-title" placeholder="Moment title" />
+    <input type="text" id="tl-desc" placeholder="A short description" />
+    <button class="btn-add" onclick="addMoment()">Add moment</button>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<footer>
+  made with <span>♡</span> — just for you
+</footer>
+
+<script>
+  // ── DATA (localStorage) ──────────────────────────────────────────────────────
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+  function load(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } }
+
+  let notes    = load('ourstory_notes', []);
+  let moments  = load('ourstory_moments', [
+    { date: 'The beginning', title: 'The day we met', desc: 'Everything changed.' }
+  ]);
+  let photos   = load('ourstory_photos', []); // stored as data URLs
+
+  // ── NOTES ────────────────────────────────────────────────────────────────────
+  function renderNotes() {
+    const grid = document.getElementById('notes-grid');
+    grid.innerHTML = '';
+    notes.forEach((n, i) => {
+      const card = document.createElement('div');
+      card.className = 'note-card';
+      card.innerHTML = `
+        <button class="note-delete" onclick="deleteNote(${i})" title="Remove">✕</button>
+        <p class="note-text">${n.text}</p>
+        <p class="note-meta">${n.from ? n.from + ' · ' : ''}${n.date || ''}</p>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function addNote() {
+    const text = document.getElementById('note-text').value.trim();
+    if (!text) return;
+    notes.unshift({ text, from: document.getElementById('note-from').value.trim(), date: document.getElementById('note-date').value.trim() });
+    save('ourstory_notes', notes);
+    document.getElementById('note-text').value = '';
+    document.getElementById('note-from').value = '';
+    document.getElementById('note-date').value = '';
+    renderNotes();
+  }
+
+  function deleteNote(i) { notes.splice(i, 1); save('ourstory_notes', notes); renderNotes(); }
+
+  // ── TIMELINE ─────────────────────────────────────────────────────────────────
+  function renderTimeline() {
+    const list = document.getElementById('timeline-list');
+    list.innerHTML = '';
+    moments.forEach((m, i) => {
+      const item = document.createElement('div');
+      item.className = 'timeline-item';
+      item.innerHTML = `
+        <p class="timeline-date">${m.date}</p>
+        <p class="timeline-title">${m.title}</p>
+        <p class="timeline-desc">${m.desc}</p>`;
+      list.appendChild(item);
+    });
+  }
+
+  function addMoment() {
+    const title = document.getElementById('tl-title').value.trim();
+    if (!title) return;
+    moments.push({ date: document.getElementById('tl-date').value.trim(), title, desc: document.getElementById('tl-desc').value.trim() });
+    save('ourstory_moments', moments);
+    document.getElementById('tl-date').value = '';
+    document.getElementById('tl-title').value = '';
+    document.getElementById('tl-desc').value = '';
+    renderTimeline();
+  }
+
+  // ── PHOTOS ───────────────────────────────────────────────────────────────────
+  function renderPhotos() {
+    const gallery = document.getElementById('gallery');
+    // clear photos, keep upload zone
+    Array.from(gallery.querySelectorAll('.photo-item')).forEach(el => el.remove());
+    photos.forEach((p, i) => {
+      const item = document.createElement('div');
+      item.className = 'photo-item';
+      item.innerHTML = `
+        <img src="${p.src}" alt="${p.caption || ''}" loading="lazy" />
+        <div class="photo-caption">${p.caption || ''}</div>`;
+      item.querySelector('img').addEventListener('click', () => openLightbox(p.src));
+      gallery.insertBefore(item, document.getElementById('upload-zone'));
+    });
+  }
+
+  document.getElementById('photo-input').addEventListener('change', function() {
+    const files = Array.from(this.files);
+    let pending = files.length;
+    if (!pending) return;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const caption = '';
+        photos.unshift({ src: e.target.result, caption });
+        pending--;
+        if (pending === 0) { save('ourstory_photos', photos); renderPhotos(); }
+      };
+      reader.readAsDataURL(file);
+    });
+    this.value = '';
+  });
+
+  // ── LIGHTBOX ─────────────────────────────────────────────────────────────────
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── SCROLL ANIMATIONS ────────────────────────────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── INIT ─────────────────────────────────────────────────────────────────────
+  renderNotes();
+  renderTimeline();
+  renderPhotos();
+</script>
+</body>
+</html>
